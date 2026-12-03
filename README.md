@@ -1,5 +1,7 @@
 # Orshot Agent Skills
 
+[![Orshot MCP connector](https://glama.ai/mcp/connectors/com.orshot/mcp-server/badges/score.svg)](https://glama.ai/mcp/connectors/com.orshot/mcp-server)
+
 Skills that let Claude Code, Codex, Cursor, OpenClaw and other agents generate images, PDFs and videos from templates with the [Orshot](https://orshot.com) API. One skill per job: blog featured images and OG images, invoice and certificate PDFs, faceless shorts and reels, static ads in every size, TikTok slideshows and carousels, YouTube thumbnails, social posts and scheduling.
 
 ```bash
