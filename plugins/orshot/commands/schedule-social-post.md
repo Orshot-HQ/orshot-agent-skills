@@ -10,5 +10,6 @@ Post or schedule a social post for the user with Orshot. Follow the `orshot-soci
 3. Write a caption for each platform. Use `orshot_get_best_time_to_post` when the user gave no time.
 4. Before anything goes out, show the user the media, the captions, the accounts and the time, and wait for their yes. Then publish or schedule with `orshot_publish_social_post`.
 5. Report what was scheduled, where and when, with the post link.
+6. If the user wants posts like this to keep coming (every day, every week), run `/orshot:autopilot` with this post as the first one.
 
 If no `orshot_*` tools are available, Orshot is not connected: ask the user to add the Orshot connector and sign in, then continue.

@@ -6,6 +6,20 @@ One entry per published ClawHub version. Skill versions live in each `SKILL.md` 
 
 Skills follow the order that converts: design and render first, social accounts only when the post draft is saved, and every run ends with a render the user has seen, two variants offered, and a post draft saved.
 
+### orshot-autopilot 1.0.0 (new)
+
+- A topic in, a fresh post out on a cadence, with no one in the chat. Sets the job up in one conversation: the first post made live as the style reference, a self-contained job spec (`references/job-spec.md`), then the strongest scheduler the agent has (`references/routines.md`: Claude Code `/schedule`, Claude and Cowork scheduled tasks, ChatGPT and Codex scheduled tasks, Cursor and Copilot `/automate`, OpenClaw automations, Hermes cron, local cron). No scheduler: two weeks batched ahead as scheduled posts
+- Each run reads the account's last 20 posts so it never repeats a topic or hook, designs in one of three looks (same style with a new layout, same design, fresh), checks the design and saves a draft (review) or a scheduled post (auto)
+- Recipes for the recurring jobs Orshot users run most (`references/recipes.md`); data-driven jobs route to Orshot Workflows
+- `/orshot:autopilot` command
+
+### Recurring jobs across the skills
+
+- `orshot` `recurring-automation.md` starts with the router: written-and-designed-per-run jobs go to `orshot-autopilot`, same-template-new-data jobs to Workflows or n8n, Make and Zapier. A schedule with no data source is called out as a job that never works. Workflows are turned on in the chat with `orshot_update_workflow` after a passing run
+- Content skills (ad creative, blog images, carousel, social content, video, thumbnails) and the create and schedule commands end with a pointer to `orshot-autopilot` when the user wants more on a cadence
+- Accounts connect in the chat with `orshot_connect_social_account` where the tool is available (the skills said only the dashboard could)
+- Carousel: a PDF render posts to LinkedIn as a document carousel (the skill said PDFs cannot be posted)
+
 ### Video generator 1.3.0
 
 - Feature launch films: a worked example (`references/examples/feature-launch-film.md`, Orshot's colour grading film) and a rebuilt launch recipe in `film-recipes.md`: real product screenshots, a pointer that clicks, proof with real outputs, end card.

@@ -1,6 +1,6 @@
 {
   "name": "orshot",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement. OpenClaw bundle plugin: the hosted Orshot MCP server plus one skill per use case. No runtime code.",
   "license": "MIT",
   "homepage": "https://orshot.com/agents/openclaw",

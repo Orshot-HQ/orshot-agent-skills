@@ -36,6 +36,7 @@ This skill is Orshot itself: connecting, rendering and the gotchas. A whole job 
 | YouTube thumbnails | `orshot-youtube-thumbnail` |
 | On-brand social posts and stories | `orshot-social-media-content` |
 | Scheduling, posting and analytics across platforms | `orshot-social-media-scheduler` |
+| A new post on a topic every day or week, on its own (agent routines, cron, workflows) | `orshot-autopilot` |
 | Designing or refining a template | `orshot-design` |
 
 ## Connect first
@@ -119,7 +120,7 @@ Preset names and size rules: [render-from-studio-template, Smart Resize](https:/
 Prompt: "Render this week's quote card and put it on LinkedIn as a draft."
 
 1. `orshot_render_template` with the modifications. It returns the image URL. Show it.
-2. `orshot_list_social_accounts`. Pick the LinkedIn account id, say `3`. An empty list means no account is connected yet; a person connects one in the dashboard ([connect-account](https://orshot.com/docs/publish/connect-account.md)), the API cannot. A draft or scheduled post can still be saved with `platforms` instead of `accounts`; once an account on that platform is connected, add it with `orshot_update_social_post` and send the post. Publishing now needs an account.
+2. `orshot_list_social_accounts`. Pick the LinkedIn account id, say `3`. An empty list means no account is connected yet. The user signs in to the platform once: `orshot_connect_social_account` returns the link where that tool is available, otherwise the dashboard ([connect-account](https://orshot.com/docs/publish/connect-account.md)). A draft or scheduled post can still be saved with `platforms` instead of `accounts`; once an account on that platform is connected, add it with `orshot_update_social_post` and send the post. Publishing now needs an account.
 3. `orshot_publish_social_post` with `mediaUrls: [that URL]`, `accounts: [3]`, `content` and `status: "draft"`. Check the result per account.
 4. After the user approves: `orshot_publish_social_draft`. To change it first: `orshot_update_social_post`.
 

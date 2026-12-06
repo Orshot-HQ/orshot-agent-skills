@@ -211,7 +211,8 @@ A saved template is not the deliverable. Every run ends with a render the user h
 
 1. Render it with `orshot_render_template` and show the output. One render with every target size in `extraSizes` covers the placements.
 2. Offer two variants in one line: another layout from the campaign set, or another headline or offer (see Variants for testing).
-3. An ad that also runs as an organic post: save it as a post draft: `orshot_publish_social_post` with the render's URL as `mediaUrls` and `status: "draft"`. This is the first point to look up accounts (`orshot_list_social_accounts`). With none connected, save the draft with `platforms` instead, and tell the user to connect an account in the dashboard (https://orshot.com/docs/publish/connect-account.md). Nothing posts without the user's yes.
+3. An ad that also runs as an organic post: save it as a post draft: `orshot_publish_social_post` with the render's URL as `mediaUrls` and `status: "draft"`. This is the first point to look up accounts (`orshot_list_social_accounts`). With none connected, save the draft with `platforms` instead, and send the sign-in link from `orshot_connect_social_account` where that tool is available, otherwise the dashboard (https://orshot.com/docs/publish/connect-account.md). Nothing posts without the user's yes.
+4. **Recurring?** When the user wants this every day, every week or for each new product or offer, load the `orshot-autopilot` skill. This render is the job's first post and style reference, so the setup starts at its Step 1.
 
 ## Safety
 

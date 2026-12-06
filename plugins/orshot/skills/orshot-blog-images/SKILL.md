@@ -218,6 +218,7 @@ Every run ends with a render the user has seen, before you stop or ask what next
 1. Render it with `orshot_render_template` and show the output.
 2. Offer two variants in one line: another cover style, or the cover for the next post.
 3. Give the user the links for the post. To promote the post on social, offer a post draft with the cover (`orshot_publish_social_post`, `status: "draft"`).
+4. **Recurring?** When the user wants this every day, every week or for each new article, load the `orshot-autopilot` skill. This render is the job's first post and style reference, so the setup starts at its Step 1.
 
 ## Safety
 
