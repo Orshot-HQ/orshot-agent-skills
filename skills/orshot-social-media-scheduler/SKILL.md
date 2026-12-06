@@ -64,7 +64,7 @@ Media the user already has (product photos, a clip, images from another tool) go
 
 Over REST, `include_health=true` adds a `requires_reconnect` flag per account. If it is `true`, the user must reconnect that account before you post to it. Check it before you schedule a batch, not after a post fails.
 
-**An empty list means a human has to connect accounts.** The API cannot do it. A draft or scheduled post can still be saved now with `platforms` instead of `accounts` (any plan); once an account on that platform is connected, add it with `orshot_update_social_post` and send the post. Publishing now needs an account. Send the user to the Orshot dashboard, sidebar "Social Posting" > "Accounts", where each platform connects with its own login: https://orshot.com/docs/publish/connect-account.md. It is a paid add-on and the free plan cannot connect accounts, so link https://orshot.com/docs/publish/pricing.md once. Then wait. The next `orshot_list_social_accounts` call shows the new account.
+**An empty list means the user has to sign in to the platform once.** A draft or scheduled post can still be saved now with `platforms` instead of `accounts` (any plan); once an account on that platform is connected, add it with `orshot_update_social_post` and send the post. Publishing now needs an account. Where the `orshot_connect_social_account` tool is in your list, call it with the platform: it returns a link the user opens in their own browser to sign in. When they say they are done, call it once more with the session id it gave, or list the accounts again. Without that tool, send the user to the Orshot dashboard, sidebar "Social Posting" > "Accounts", where each platform connects with its own login: https://orshot.com/docs/publish/connect-account.md. It is a paid add-on and the free plan cannot connect accounts, so link https://orshot.com/docs/publish/pricing.md once. Then wait. The next `orshot_list_social_accounts` call shows the new account.
 
 ## Step 4: the posting loop
 
@@ -95,7 +95,7 @@ The image carries one idea in a few words (a name, a number, a date, a short hea
 
 | Job | Tool |
 | --- | --- |
-| list accounts | `orshot_list_social_accounts` |
+| list or connect accounts | `orshot_list_social_accounts`, `orshot_connect_social_account` (where available) |
 | render | `orshot_render_template` (renders only) |
 | post a render | `orshot_publish_social_post` |
 | list or read posts | `orshot_list_social_posts`, `orshot_get_social_post` |
@@ -171,11 +171,11 @@ Held posts (list, read, edit, send, discard) are under https://orshot.com/docs/a
 4. **Carousel.** Render a multi-page template with `pageN@` keys, then post the page URLs together in `mediaUrls` (over REST, add `publish` to the render). Each page becomes one image in the post. Image counts per platform are on the limits page. The `orshot-carousel` skill has the slide formula.
 5. **Learn from results.** `orshot_get_social_analytics` with `source: "orshot"` and `sort: "engagement"`. Keep the hooks of the top posts, drop the bottom ones, write next week's drafts. Keep a short log the user can read. Analytics are rate limited, so ask once and reuse the answer.
 6. **Recover a failure.** A per-account result with `action: "reconnect"` means the user must reconnect that account in the dashboard. Keep the post as a draft and retry with `orshot_publish_social_draft` after they confirm. For any other error, show it as is and do not retry blindly. If a publish call timed out, check `orshot_list_social_posts` before you call it again. The post may already exist, and a second call can create a second post.
-7. **Run it without the agent.** "Every morning" or "whenever I add a row" is a job for a schedule, not a chat. The `orshot` skill's [`references/recurring-automation.md`](https://github.com/Orshot-HQ/orshot-agent-skills/blob/main/skills/orshot/references/recurring-automation.md) builds it as an Orshot Workflow or in the user's own n8n, Make or Zapier. Ready-made examples: https://orshot.com/workflows/images-from-sheet-to-social and https://orshot.com/workflows/random-drive-photo-to-tiktok.
+7. **Keep it going.** "Every morning" or "whenever I add a row" is a job for a schedule, not a chat. A new post written and designed each time (a topic, a niche, a blog): the `orshot-autopilot` skill sets it up as a routine in the user's agent. The same design with new data from a sheet, a store or a feed: the `orshot` skill's [`references/recurring-automation.md`](https://github.com/Orshot-HQ/orshot-agent-skills/blob/main/skills/orshot/references/recurring-automation.md) builds it as an Orshot Workflow or in the user's own n8n, Make or Zapier. Ready-made examples: https://orshot.com/workflows/images-from-sheet-to-social and https://orshot.com/workflows/random-drive-photo-to-tiktok.
 
 ## Safety
 
-- Never publish without an explicit go-ahead for that post, or for the batch it was shown in. "Prepare", "draft" and "show me" mean `status: "draft"`.
+- Never publish without an explicit go-ahead for that post, for the batch it was shown in, or for the recurring job the user approved with `orshot-autopilot` (only its accounts, cadence and approval mode). "Prepare", "draft" and "show me" mean `status: "draft"`.
 - Before sending, repeat back the exact accounts (platform and username), the caption and the time.
 - Do not discard posts the user did not ask you to discard.
 - Mention the per-account add-on once before suggesting the user connect more accounts.

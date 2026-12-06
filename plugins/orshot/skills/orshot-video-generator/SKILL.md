@@ -241,6 +241,7 @@ Every run ends with an MP4 the user has watched, before you stop or ask what nex
 1. Render the MP4 once (Step 6) and show it.
 2. Offer two variants in one line: another size (a 1:1 or 4:5 cut of the same film), another hook on scene 1, or the next video in the series. Only offer them: each MP4 costs 1 credit per second. Render a variant after the user says yes and you have told them the cost. A PNG still of scene 1 can show the idea first.
 3. Save it as a post draft (Step 8). That is the first point to look up accounts.
+4. **Recurring?** When the user wants this every day, every week or for each new topic, load the `orshot-autopilot` skill. This render is the job's first post and style reference, so the setup starts at its Step 1.
 
 ## Gotchas
 

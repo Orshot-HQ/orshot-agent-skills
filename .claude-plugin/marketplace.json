@@ -10,7 +10,7 @@
       "name": "orshot",
       "source": "./",
       "description": "Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement. Bundles the hosted Orshot MCP server (OAuth, no API key) and one skill per use case: blog images, videos and reels, ad creatives, YouTube thumbnails, PDFs, carousels and social posts.",
-      "version": "1.2.3",
+      "version": "1.3.0",
       "skills": [
         "./skills/orshot",
         "./skills/orshot-design",
@@ -20,6 +20,7 @@
         "./skills/orshot-youtube-thumbnail",
         "./skills/orshot-pdf-generator",
         "./skills/orshot-carousel",
+        "./skills/orshot-autopilot",
         "./skills/orshot-social-media-content",
         "./skills/orshot-social-media-scheduler"
       ]
