@@ -17,7 +17,7 @@ metadata:
     envVars:
       - name: ORSHOT_API_KEY
         required: false
-        description: Orshot API key. Only for REST calls from the user's own code. Not needed over the hosted MCP server with OAuth.
+        description: Orshot API key. For REST calls from the user's own code, or as a Bearer header for unattended runs that cannot sign in (cron, CI). Not needed over the hosted MCP server with OAuth.
 ---
 
 # Orshot Autopilot: a topic in, a fresh post out, on its own

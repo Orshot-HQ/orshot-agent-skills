@@ -16,6 +16,30 @@ Every scheduler below runs the job spec (`job-spec.md`) as the prompt of a new, 
 - **The connection is approved for another workspace.** Each Orshot sign-in picks its workspaces, so the scheduler's connection can differ from this chat's. The spec's WORKSPACE step stops the run if so. Fix: sign in to Orshot again in that app's connector settings and tick the workspace.
 - **The run stops for approval.** Saving a post is a write, and some schedulers stop a run at a write until someone approves it. Pre-approve the Orshot tools where the scheduler allows it (below). Where it does not, tell the user each run waits for their tap, or use batch ahead.
 
+<!-- directory-omit -->
+## Runs where nobody can sign in: an API key
+
+Cron, CI, a server or n8n cannot do the Orshot browser sign-in. They connect to `https://mcp.orshot.com/full` with an Orshot API key as a Bearer header instead: `Authorization: Bearer $ORSHOT_API_KEY`.
+
+- The key comes from the workspace's API Keys page and belongs to that one workspace. The spec's WORKSPACE id must be that workspace.
+- Keep the key in an environment variable or the tool's credential store. Never in the job spec, a repo or the task text.
+- An API-key connection reads only a template's ids and dynamic fields, not its full design. The spec's Style line carries the look.
+
+Claude Code, for a cron or launchd job (`orshot.json`, the key read from the environment):
+
+```json
+{"mcpServers": {"orshot": {"type": "http", "url": "https://mcp.orshot.com/full",
+  "headers": {"Authorization": "Bearer ${ORSHOT_API_KEY}"}}}}
+```
+
+```bash
+claude -p "<job spec>" --strict-mcp-config --mcp-config orshot.json \
+  --permission-mode dontAsk --allowedTools "mcp__orshot__*"
+```
+
+Codex: `bearer_token_env_var = "ORSHOT_API_KEY"` in the `[mcp_servers.orshot]` block below, instead of `codex mcp login`. n8n: the MCP Client tool with Bearer auth and the key as the token.
+
+<!-- /directory-omit -->
 ## Claude Code
 
 **Cloud routine (best).** `/schedule` with the job, for example `/schedule every day at 8:37 Europe/London: <job spec>`. Claude asks a few questions and saves it to the account.
@@ -30,7 +54,7 @@ Every scheduler below runs the job spec (`job-spec.md`) as the prompt of a new, 
 **Desktop app, local task.** Code tab > Scheduled > New task > "Only on this computer", or ask in a local Desktop session. Needs the app open and the computer awake ("Keep computer awake" in Settings). One catch-up run after a missed one.
 
 <!-- directory-omit -->
-**Headless on the user's machine.** A crontab or launchd job that runs `claude -p "<job spec>" --permission-mode dontAsk --allowedTools "mcp__orshot__*"`. Sign Orshot in once interactively first (`claude mcp add --transport http orshot https://mcp.orshot.com/full`, then `/mcp`); print mode cannot do the OAuth sign-in. You write the file; the user installs it.
+**Headless on the user's machine.** A crontab or launchd job that runs `claude -p "<job spec>" --permission-mode dontAsk --allowedTools "mcp__orshot__*"`. Either sign Orshot in once interactively first (`claude mcp add --transport http orshot https://mcp.orshot.com/full`, then `/mcp`; print mode cannot do the sign-in itself), or use an API key (above). You write the file; the user installs it.
 <!-- /directory-omit -->
 
 ## Claude.ai, Claude Desktop and Cowork
