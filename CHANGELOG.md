@@ -19,7 +19,6 @@ One entry per published ClawHub version. Skill versions live in each `SKILL.md` 
 
 ### Plugin 1.4.0
 
-- The Claude directory plugin's `.mcp.json` points at `https://mcp.orshot.com/mcp?via=claude-plugin`, so the MCP server can count sessions from plugin installs apart from the connector. Other manifests are unchanged
 - The Claude directory README lists `/orshot:autopilot` and `/orshot:inbox`
 - `scripts/publish.sh` has ClawHub names, categories and topics for `orshot-autopilot` and `orshot-social-inbox`
 

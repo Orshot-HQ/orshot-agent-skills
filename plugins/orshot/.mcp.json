@@ -2,7 +2,7 @@
   "mcpServers": {
     "orshot": {
       "type": "http",
-      "url": "https://mcp.orshot.com/mcp?via=claude-plugin"
+      "url": "https://mcp.orshot.com/mcp"
     }
   }
 }

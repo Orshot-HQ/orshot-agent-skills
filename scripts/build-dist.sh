@@ -148,10 +148,9 @@ for slug in sorted(os.listdir("skills")):
 #    install commands and the migration page (competitor names) are dropped, and frontmatter is
 #    sanitized as in step 1.
 MCP_DIRECTORY = "https://mcp.orshot.com/mcp"
-# The Claude plugin's own .mcp.json adds ?via=claude-plugin: the MCP server records it on each
-# session, so plugin installs can be told apart from the connector (same endpoint). Query strings
-# take no part in OAuth resource matching (origin + path), so sign-in is unchanged.
-MCP_CLAUDE_PLUGIN = MCP_DIRECTORY + "?via=claude-plugin"
+# The Claude plugin's .mcp.json must use exactly the connector's URL: Claude's directory guide
+# ("Point the bundle's MCP server configuration at the same URL, so people who have both see one
+# set of tools rather than two"). Never add a query string or a tracking marker to it.
 OMIT = re.compile(r"\n?<!-- directory-omit -->\n.*?<!-- /directory-omit -->\n", re.S)
 DROP_FILES = {"orshot/references/migration.md"}
 # <!-- chatgpt-omit --> blocks: kept everywhere except the ChatGPT package (lines its skill scan flags,
@@ -215,7 +214,7 @@ cdir = os.path.join(DIST, "claude-directory", "orshot")
 dplugin = {**plugin, **json.load(open("directory/claude/plugin.json"))}  # directory-only overrides (description)
 claude_files = {
     ".claude-plugin/plugin.json": (json.dumps(dplugin, indent=2, ensure_ascii=False) + "\n").encode(),
-    ".mcp.json": (json.dumps({"mcpServers": {"orshot": {"type": "http", "url": MCP_CLAUDE_PLUGIN}}}, indent=2) + "\n").encode(),
+    ".mcp.json": (json.dumps({"mcpServers": {"orshot": {"type": "http", "url": MCP_DIRECTORY}}}, indent=2) + "\n").encode(),
     "README.md": open("directory/claude/README.md", "rb").read(),
     "LICENSE": open("LICENSE", "rb").read(),
     plugin["icon"][2:]: open(plugin["icon"][2:], "rb").read(),

@@ -308,6 +308,7 @@ if [[ -z "${SKIP_TOOLS:-}" ]]; then
       echo "claude plugin validate --strict --profile directory plugins/orshot (the directory submission)"
       claude plugin validate --strict --profile directory plugins/orshot | tail -1
       grep -rq "mcp.orshot.com/full" plugins/orshot && { echo "ERROR plugins/orshot mentions /full; rebuild"; exit 1; } || true
+      grep -q '"url": "https://mcp.orshot.com/mcp"' plugins/orshot/.mcp.json || { echo "ERROR plugins/orshot/.mcp.json must use exactly the connector URL https://mcp.orshot.com/mcp"; exit 1; }
     fi
   fi
   if command -v clawhub >/dev/null 2>&1; then

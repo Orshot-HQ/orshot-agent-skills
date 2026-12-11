@@ -17,7 +17,7 @@ You can also just ask, for example "make a 15-second TikTok about our new menu",
 
 ## Connect
 
-The plugin uses the hosted Orshot MCP server at `https://mcp.orshot.com/mcp` (its address carries `?via=claude-plugin`, so Orshot can count installs that came from this plugin; nothing else about you is in it). You sign in with your Orshot account through OAuth in the browser. No API key is needed. A free account works; paid plans add more renders and features (https://orshot.com/pricing).
+The plugin uses the hosted Orshot MCP server at `https://mcp.orshot.com/mcp`. You sign in with your Orshot account through OAuth in the browser. No API key is needed. A free account works; paid plans add more renders and features (https://orshot.com/pricing).
 
 ## What the plugin runs and fetches
 
