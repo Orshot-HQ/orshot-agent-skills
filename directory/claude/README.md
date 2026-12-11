@@ -10,6 +10,8 @@ Orshot is an API for automated image, PDF and video generation from templates. T
 - `/orshot:create-social-post` makes an on-brand post for Instagram, LinkedIn, Facebook, X and more.
 - `/orshot:create-carousel` turns a topic, blog post or list into slides.
 - `/orshot:schedule-social-post` posts or schedules a render to your connected accounts, after you confirm.
+- `/orshot:autopilot` sets up a new post on your topic every day or week, designed and scheduled with no one in the chat.
+- `/orshot:inbox` lists the comments, reviews and DMs nobody has answered, drafts a reply for each, and sends only the ones you approve.
 
 You can also just ask, for example "make a 15-second TikTok about our new menu", and the skills take over.
 

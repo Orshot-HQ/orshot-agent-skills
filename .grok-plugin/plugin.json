@@ -1,6 +1,6 @@
 {
   "name": "orshot",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement. Bundles the hosted Orshot MCP server (OAuth, no API key) and one skill per use case: blog images, videos and reels, ad creatives, YouTube thumbnails, PDFs, carousels and social posts.",
   "author": {
     "name": "Orshot",

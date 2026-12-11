@@ -34,6 +34,8 @@ display_name() {
     orshot-ad-creative) echo "Orshot Ad Creative Generator: static Meta ads, test variations and catalog ads in every size" ;;
     orshot-youtube-thumbnail) echo "Orshot YouTube Thumbnail Maker: your channel's style, your own frames and face, A/B variants" ;;
     orshot-pdf-generator) echo "Orshot PDF Generator: invoice, certificate and report PDFs from a template and sheet data via API, n8n, Make or Zapier" ;;
+    orshot-autopilot) echo "Orshot Social Media Autopilot: a new post on your topic every day or week, designed, rendered and scheduled by your agent's scheduler" ;;
+    orshot-social-inbox) echo "Orshot Social Inbox: reply to Instagram, Facebook, TikTok, LinkedIn and YouTube comments, Google reviews and DMs with drafted replies you approve" ;;
     *) echo "$1" ;;
   esac
 }
@@ -53,6 +55,8 @@ categories() {
     orshot-ad-creative) echo "creative,automation,productivity" ;;
     orshot-youtube-thumbnail) echo "creative,productivity,automation" ;;
     orshot-pdf-generator) echo "automation,productivity,integrations" ;;
+    orshot-autopilot) echo "automation,communication,creative" ;;
+    orshot-social-inbox) echo "communication,productivity,automation" ;;
   esac
 }
 
@@ -68,6 +72,8 @@ topics() {
     orshot-ad-creative) echo "ad-creative,meta-ads,static-ads,ad-variations,banner-generator" ;;
     orshot-youtube-thumbnail) echo "youtube-thumbnail,thumbnail-maker,thumbnail-template,ab-testing,youtube-automation" ;;
     orshot-pdf-generator) echo "pdf-generator,invoice-generator,certificate-generator,document-generation,n8n" ;;
+    orshot-autopilot) echo "social-media-automation,auto-post,content-calendar,scheduled-tasks,instagram" ;;
+    orshot-social-inbox) echo "social-inbox,comment-replies,instagram-dm,review-replies,community-management" ;;
   esac
 }
 

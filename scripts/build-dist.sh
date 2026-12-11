@@ -148,6 +148,9 @@ for slug in sorted(os.listdir("skills")):
 #    install commands and the migration page (competitor names) are dropped, and frontmatter is
 #    sanitized as in step 1.
 MCP_DIRECTORY = "https://mcp.orshot.com/mcp"
+# The Claude plugin's .mcp.json must use exactly the connector's URL: Claude's directory guide
+# ("Point the bundle's MCP server configuration at the same URL, so people who have both see one
+# set of tools rather than two"). Never add a query string or a tracking marker to it.
 OMIT = re.compile(r"\n?<!-- directory-omit -->\n.*?<!-- /directory-omit -->\n", re.S)
 DROP_FILES = {"orshot/references/migration.md"}
 # <!-- chatgpt-omit --> blocks: kept everywhere except the ChatGPT package (lines its skill scan flags,
