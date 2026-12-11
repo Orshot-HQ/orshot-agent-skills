@@ -5,7 +5,7 @@ homepage: https://orshot.com/docs/publish/community
 license: MIT
 metadata:
   author: Orshot
-  version: "1.0.0"
+  version: "1.0.1"
   mcp-server: orshot
   openclaw:
     emoji: "💬"
