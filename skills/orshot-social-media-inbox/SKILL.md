@@ -1,15 +1,15 @@
 ---
 name: orshot-social-media-inbox
 description: "Social media inbox for agents with Orshot: answer comments, reviews and DMs from one list of what nobody has answered yet across Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok and Google Business reviews, plus direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Sorts them, drafts replies in the brand's voice, sends only the ones the user approves, hides spam, marks conversations done, and turns the questions people keep asking into the next post. Use when: \"reply to my comments\", \"which DMs are waiting\", \"answer my Instagram comments\", \"draft replies to my reviews\", \"hide the spam\", \"check my inbox every morning\", \"what are people asking us\", \"manage my social media inbox\", \"reply to comments from n8n or the API\". NOT for making or scheduling posts (use orshot-social-media-content or orshot-social-media-scheduler) or for analytics alone (use orshot-social-media-scheduler)."
-homepage: https://orshot.com/docs/publish/community
+homepage: https://orshot.com/agents/skills/social-media-inbox
 license: MIT
 metadata:
   author: Orshot
-  version: "1.0.1"
+  version: "1.0.2"
   mcp-server: orshot
   openclaw:
     emoji: "💬"
-    homepage: https://orshot.com/docs/publish/community
+    homepage: https://orshot.com/agents/skills/social-media-inbox
     primaryEnv: ORSHOT_API_KEY
     requires:
       env: []
