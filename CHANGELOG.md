@@ -4,9 +4,12 @@ One entry per published ClawHub version. Skill versions live in each `SKILL.md` 
 
 ## Unreleased
 
+### orshot-social-media-inbox 1.0.1
+
+- Named `orshot-social-media-inbox` (was `orshot-social-inbox`, renamed on ClawHub with a redirect): the name people search, next to `orshot-social-media-content` and `orshot-social-media-scheduler`
+
 ### orshot-social-media-inbox 1.0.0
 
-- Named `orshot-social-media-inbox` (was `orshot-social-inbox` in #15, before its first public release): the name people search, next to `orshot-social-media-content` and `orshot-social-media-scheduler`
 - New skill: one sweep of the comments, mentions, reviews and DMs nobody has answered on the connected accounts. Sorts them (needs the user, questions, praise, reviews, spam), drafts every reply in the brand's voice from the brand kit, sends only the drafts the user approves, hides approved spam, marks conversations done, and turns the most asked questions into the next post. Scheduled runs only gather and draft: a run never sends
 - `/orshot:inbox` command
 
