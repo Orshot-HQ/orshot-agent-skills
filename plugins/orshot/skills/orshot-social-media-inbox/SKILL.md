@@ -4,7 +4,7 @@ description: "Social media inbox for agents with Orshot: answer comments, review
 license: MIT
 metadata:
   author: Orshot
-  version: "1.0.1"
+  version: "1.0.2"
   mcp-server: orshot
 ---
 

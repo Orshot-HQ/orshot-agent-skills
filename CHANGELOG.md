@@ -4,6 +4,10 @@ One entry per published ClawHub version. Skill versions live in each `SKILL.md` 
 
 ## Unreleased
 
+### orshot-social-media-inbox 1.0.2
+
+- Homepage is now its page, https://orshot.com/agents/skills/social-media-inbox (was the Community docs)
+
 ### orshot-social-media-inbox 1.0.1
 
 - Named `orshot-social-media-inbox` (was `orshot-social-inbox`, renamed on ClawHub with a redirect): the name people search, next to `orshot-social-media-content` and `orshot-social-media-scheduler`
