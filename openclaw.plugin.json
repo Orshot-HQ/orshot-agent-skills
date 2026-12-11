@@ -18,7 +18,7 @@
     "skills/orshot-social-media-content",
     "skills/orshot-social-media-scheduler",
     "skills/orshot-autopilot",
-    "skills/orshot-social-inbox"
+    "skills/orshot-social-media-inbox"
   ],
   "mcpServers": {
     "orshot": {

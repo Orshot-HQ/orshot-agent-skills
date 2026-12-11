@@ -1,26 +1,14 @@
 ---
-name: orshot-social-inbox
-description: "Answer social comments, reviews and DMs with Orshot: one list of what nobody has answered yet across Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok and Google Business reviews, plus direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Sorts them, drafts replies in the brand's voice, sends only the ones the user approves, hides spam, marks conversations done, and turns the questions people keep asking into the next post. Use when: \"reply to my comments\", \"which DMs are waiting\", \"answer my Instagram comments\", \"draft replies to my reviews\", \"hide the spam\", \"check my inbox every morning\", \"what are people asking us\", \"manage my social inbox\". NOT for making or scheduling posts (use orshot-social-media-content or orshot-social-media-scheduler) or for analytics alone (use orshot-social-media-scheduler)."
-homepage: https://orshot.com/docs/publish/community
+name: orshot-social-media-inbox
+description: "Social media inbox for agents with Orshot: answer comments, reviews and DMs from one list of what nobody has answered yet across Instagram, Facebook, Threads, YouTube, LinkedIn, Bluesky, Reddit, TikTok and Google Business reviews, plus direct messages on Instagram, Messenger, WhatsApp, TikTok and Telegram. Sorts them, drafts replies in the brand's voice, sends only the ones the user approves, hides spam, marks conversations done, and turns the questions people keep asking into the next post. Use when: \"reply to my comments\", \"which DMs are waiting\", \"answer my Instagram comments\", \"draft replies to my reviews\", \"hide the spam\", \"check my inbox every morning\", \"what are people asking us\", \"manage my social media inbox\", \"reply to comments from n8n or the API\". NOT for making or scheduling posts (use orshot-social-media-content or orshot-social-media-scheduler) or for analytics alone (use orshot-social-media-scheduler)."
 license: MIT
 metadata:
   author: Orshot
   version: "1.0.0"
   mcp-server: orshot
-  openclaw:
-    emoji: "💬"
-    homepage: https://orshot.com/docs/publish/community
-    primaryEnv: ORSHOT_API_KEY
-    requires:
-      env: []
-      bins: []
-    envVars:
-      - name: ORSHOT_API_KEY
-        required: false
-        description: Orshot API key. For REST calls from the user's own code. Not needed over the hosted MCP server with OAuth.
 ---
 
-# Orshot Social Inbox: answer comments, reviews and DMs
+# Orshot Social Media Inbox: answer comments, reviews and DMs
 
 Posting is half the job. The comments, reviews and messages a post brings in are where followers turn into customers, and the platforms reward accounts that answer. This skill clears the backlog in one conversation: it lists what nobody has answered, sorts it, drafts every reply in the brand's voice, and sends only what the user approves.
 

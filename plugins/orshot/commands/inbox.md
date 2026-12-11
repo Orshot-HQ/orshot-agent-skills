@@ -3,7 +3,7 @@ description: Clear your social inbox with Orshot: the comments, reviews and DMs 
 argument-hint: "[platform or account, e.g. Instagram] [period, e.g. this week]"
 ---
 
-Help the user answer their social comments, reviews and direct messages with Orshot. Load the `orshot-social-inbox` skill and follow it.
+Help the user answer their social comments, reviews and direct messages with Orshot. Load the `orshot-social-media-inbox` skill and follow it.
 
 1. Read `$ARGUMENTS` for a platform, an account or a period. Default: every connected account, everything still open.
 2. List open comments, mentions and reviews with `orshot_list_social_comments`, and open conversations with `orshot_list_social_conversations`. Read each conversation you will answer with `orshot_get_social_conversation`. Nothing waiting: say so in one line and stop.

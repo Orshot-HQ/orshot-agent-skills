@@ -26,7 +26,7 @@ claude mcp add --transport http orshot https://mcp.orshot.com/full
 | [`orshot-social-media-content`](skills/orshot-social-media-content/SKILL.md) | On-brand posts and stories for every platform | [orshot.com/agents/skills/social-media-content](https://orshot.com/agents/skills/social-media-content) |
 | [`orshot-social-media-scheduler`](skills/orshot-social-media-scheduler/SKILL.md) | Schedule and auto-post to 13 platforms, then read analytics | [orshot.com/agents/skills/social-media-scheduler](https://orshot.com/agents/skills/social-media-scheduler) |
 | [`orshot-autopilot`](skills/orshot-autopilot/SKILL.md) | A new post on your topic every day or week, designed and scheduled with no one in the chat, through your agent's scheduler or an Orshot Workflow | [orshot.com/agents/skills/autopilot](https://orshot.com/agents/skills/autopilot) |
-| [`orshot-social-inbox`](skills/orshot-social-inbox/SKILL.md) | Answer comments, reviews and DMs: what nobody has answered yet, sorted, a reply drafted for each, sent only with your yes | [orshot.com/docs/publish/community](https://orshot.com/docs/publish/community) |
+| [`orshot-social-media-inbox`](skills/orshot-social-media-inbox/SKILL.md) | Answer comments, reviews and DMs: what nobody has answered yet, sorted, a reply drafted for each, sent only with your yes | [orshot.com/docs/publish/community](https://orshot.com/docs/publish/community) |
 
 Base skills, loaded by the ones above:
 

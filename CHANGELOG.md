@@ -4,23 +4,24 @@ One entry per published ClawHub version. Skill versions live in each `SKILL.md` 
 
 ## Unreleased
 
-### orshot-social-inbox 1.0.0
+### orshot-social-media-inbox 1.0.0
 
+- Named `orshot-social-media-inbox` (was `orshot-social-inbox` in #15, before its first public release): the name people search, next to `orshot-social-media-content` and `orshot-social-media-scheduler`
 - New skill: one sweep of the comments, mentions, reviews and DMs nobody has answered on the connected accounts. Sorts them (needs the user, questions, praise, reviews, spam), drafts every reply in the brand's voice from the brand kit, sends only the drafts the user approves, hides approved spam, marks conversations done, and turns the most asked questions into the next post. Scheduled runs only gather and draft: a run never sends
 - `/orshot:inbox` command
 
 ### orshot 1.6.4
 
-- Routes comment, review and DM work to `orshot-social-inbox`
+- Routes comment, review and DM work to `orshot-social-media-inbox`
 
 ### orshot-social-media-scheduler 1.4.1
 
-- Points comments, reviews and DMs to `orshot-social-inbox`
+- Points comments, reviews and DMs to `orshot-social-media-inbox`
 
 ### Plugin 1.4.0
 
 - The Claude directory README lists `/orshot:autopilot` and `/orshot:inbox`
-- `scripts/publish.sh` has ClawHub names, categories and topics for `orshot-autopilot` and `orshot-social-inbox`
+- `scripts/publish.sh` has ClawHub names, categories and topics for `orshot-autopilot` and `orshot-social-media-inbox`
 
 Skills follow the order that converts: design and render first, social accounts only when the post draft is saved, and every run ends with a render the user has seen, two variants offered, and a post draft saved.
 
