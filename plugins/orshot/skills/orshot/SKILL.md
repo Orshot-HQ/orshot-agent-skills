@@ -4,7 +4,7 @@ description: "Image, PDF and video generation from Orshot templates, through the
 license: MIT
 metadata:
   author: Orshot
-  version: "1.6.3"
+  version: "1.6.4"
 ---
 
 # Orshot: generate images, PDFs and videos from templates through the API
@@ -37,6 +37,7 @@ This skill is Orshot itself: connecting, rendering and the gotchas. A whole job 
 | On-brand social posts and stories | `orshot-social-media-content` |
 | Scheduling, posting and analytics across platforms | `orshot-social-media-scheduler` |
 | A new post on a topic every day or week, on its own (agent routines, cron, workflows) | `orshot-autopilot` |
+| Replying to comments, reviews and DMs on connected accounts | `orshot-social-inbox` |
 | Designing or refining a template | `orshot-design` |
 
 ## Connect first

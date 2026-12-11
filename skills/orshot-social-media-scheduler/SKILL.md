@@ -5,7 +5,7 @@ homepage: https://orshot.com/agents/skills/social-media-scheduler
 license: MIT
 metadata:
   author: Orshot
-  version: "1.4.0"
+  version: "1.4.1"
   openclaw:
     emoji: "📣"
     homepage: https://orshot.com/agents/skills/social-media-scheduler
@@ -102,6 +102,7 @@ The image carries one idea in a few words (a name, a number, a date, a short hea
 | edit, send, discard a held post | `orshot_update_social_post`, `orshot_publish_social_draft`, `orshot_discard_social_post` |
 | analytics | `orshot_get_social_analytics`, `orshot_get_social_analytics_daily`, `orshot_get_social_followers`, `orshot_get_social_post_analytics` |
 | best time to post | `orshot_get_best_time_to_post` |
+| comments, reviews and DMs | the `orshot-social-inbox` skill |
 
 MCP arguments are camelCase (`mediaUrls`, `scheduledFor`, `tiktokSettings`). REST bodies use the names on each docs page. Each tool's schema lists its own arguments.
 
@@ -181,4 +182,4 @@ Held posts (list, read, edit, send, discard) are under https://orshot.com/docs/a
 - Mention the per-account add-on once before suggesting the user connect more accounts.
 - Over REST, keep the API key in the environment. Never echo it.
 
-Related skills: `orshot` (connection, REST, render options), `orshot-social-media-content` and `orshot-carousel` (the media), `orshot-video-generator` (video posts).
+Related skills: `orshot` (connection, REST, render options), `orshot-social-inbox` (answering comments, reviews and DMs), `orshot-social-media-content` and `orshot-carousel` (the media), `orshot-video-generator` (video posts).
